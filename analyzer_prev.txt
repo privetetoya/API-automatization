@@ -1,0 +1,295 @@
+"""
+src/core/analyzer.py - Regex-based Go code analyzer
+
+Analyzes Go code to extract API endpoints without external dependencies.
+Supports: Gin, Echo, Chi, Mux, Fiber frameworks.
+"""
+
+import os
+import re
+import logging
+from typing import List, Tuple, Dict, Optional
+from pathlib import Path
+import hashlib
+
+from .models import Endpoint, Parameter, HTTPMethod, EndpointStatus
+
+logger = logging.getLogger(__name__)
+
+
+class GoAnalyzer:
+    """Analyzes Go code to extract REST API endpoints using regex"""
+    
+    def __init__(self):
+        """Initialize analyzer with regex patterns"""
+        
+        # HTTP methods patterns
+        self.http_methods = ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'HEAD', 'OPTIONS']
+        
+        # Comprehensive regex patterns for different Go frameworks
+        self.router_patterns = {
+            'gin': [
+                r'\.GET\("([^"]+)",\s*(?:middleware\.|handlers\.)?(\w+)\)',
+                r'\.POST\("([^"]+)",\s*(?:middleware\.|handlers\.)?(\w+)\)',
+                r'\.PUT\("([^"]+)",\s*(?:middleware\.|handlers\.)?(\w+)\)',
+                r'\.DELETE\("([^"]+)",\s*(?:middleware\.|handlers\.)?(\w+)\)',
+                r'\.PATCH\("([^"]+)",\s*(?:middleware\.|handlers\.)?(\w+)\)',
+                r'\.HEAD\("([^"]+)",\s*(?:middleware\.|handlers\.)?(\w+)\)',
+                r'\.OPTIONS\("([^"]+)",\s*(?:middleware\.|handlers\.)?(\w+)\)',
+            ],
+            'echo': [
+                r'\.GET\("([^"]+)",\s*(?:\w+\.)?(\w+)\)',
+                r'\.POST\("([^"]+)",\s*(?:\w+\.)?(\w+)\)',
+                r'\.PUT\("([^"]+)",\s*(?:\w+\.)?(\w+)\)',
+                r'\.DELETE\("([^"]+)",\s*(?:\w+\.)?(\w+)\)',
+                r'\.PATCH\("([^"]+)",\s*(?:\w+\.)?(\w+)\)',
+            ],
+            'chi': [
+                r'\.Get\("([^"]+)",\s*(?:\w+\.)?(\w+)\)',
+                r'\.Post\("([^"]+)",\s*(?:\w+\.)?(\w+)\)',
+                r'\.Put\("([^"]+)",\s*(?:\w+\.)?(\w+)\)',
+                r'\.Delete\("([^"]+)",\s*(?:\w+\.)?(\w+)\)',
+                r'\.Patch\("([^"]+)",\s*(?:\w+\.)?(\w+)\)',
+            ],
+            'mux': [
+                r'\.HandleFunc\("([^"]+)",\s*(?:\w+\.)?(\w+)\)',
+                r'\.Handle\("([^"]+)",\s*(?:\w+\.)?(\w+)\)',
+            ],
+            'generic': [
+                r'\.Static\("([^"]+)",\s*"([^"]+)"\)',
+                r'router\.GET\("([^"]+)",\s*(?:handlers\.)?(\w+)\)',
+                r'router\.POST\("([^"]+)",\s*(?:handlers\.)?(\w+)\)',
+            ]
+        }
+        
+        # Group pattern: apiV1 := router.Group("/api/v1")
+        self.group_pattern = r'(\w+)\s*:=\s*(?:\w+\.)?(?:router|r|engine|mux)\.Group\("([^"]+)"\)'
+        self.groups: Dict[str, str] = {}
+        
+        logger.info("✅ GoAnalyzer initialized (regex-based, no dependencies)")
+    
+    def analyze_file(self, file_path: str) -> Tuple[List[Endpoint], str]:
+        """
+        Analyze single Go file and extract endpoints
+        
+        Args:
+            file_path: Path to .go file
+            
+        Returns:
+            Tuple of (endpoints list, file content)
+        """
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                code = f.read()
+        except Exception as e:
+            logger.warning(f"⚠️  Failed to read {file_path}: {e}")
+            return [], ""
+        
+        endpoints = self._extract_endpoints(code, file_path)
+        return endpoints, code
+    
+    def analyze_directory(
+        self,
+        directory: str,
+        exclude_dirs: Optional[List[str]] = None,
+        exclude_files: Optional[List[str]] = None
+    ) -> Tuple[List[Endpoint], int, int, str]:
+        """
+        Analyze entire directory for Go files
+        
+        Args:
+            directory: Path to directory
+            exclude_dirs: Directories to skip
+            exclude_files: File patterns to skip
+            
+        Returns:
+            Tuple of (endpoints, total_files, total_lines, code_checksum)
+        """
+        if exclude_dirs is None:
+            exclude_dirs = ['vendor', 'node_modules', '.git', '.venv', '__pycache__', 'tests']
+        if exclude_files is None:
+            exclude_files = ['*_test.go']
+        
+        all_endpoints = []
+        total_files = 0
+        total_lines = 0
+        code_hash = hashlib.sha256()
+        
+        logger.info(f"📁 Scanning directory: {directory}")
+        
+        # First pass: extract all route groups
+        for root, dirs, files in os.walk(directory):
+            dirs[:] = [d for d in dirs if d not in exclude_dirs and not d.startswith('.')]
+            
+            for file in files:
+                if file.endswith('.go'):
+                    file_path = os.path.join(root, file)
+                    try:
+                        with open(file_path, 'r', encoding='utf-8') as f:
+                            code = f.read()
+                            self._extract_groups(code)
+                    except:
+                        pass
+        
+        # Second pass: extract endpoints
+        for root, dirs, files in os.walk(directory):
+            dirs[:] = [d for d in dirs if d not in exclude_dirs and not d.startswith('.')]
+            
+            for file in files:
+                if not file.endswith('.go'):
+                    continue
+                
+                if any(file.endswith(p.replace('*', '')) for p in exclude_files):
+                    continue
+                
+                file_path = os.path.join(root, file)
+                relative_path = os.path.relpath(file_path, directory)
+                
+                logger.debug(f"  🔍 Analyzing: {relative_path}")
+                
+                try:
+                    endpoints, code = self.analyze_file(file_path)
+                    all_endpoints.extend(endpoints)
+                    
+                    total_files += 1
+                    total_lines += len(code.split('\n'))
+                    code_hash.update(code.encode('utf-8'))
+                    
+                    if endpoints:
+                        logger.debug(f"    ✅ Found {len(endpoints)} endpoints")
+                
+                except Exception as e:
+                    logger.debug(f"    ⚠️  Error: {e}")
+        
+        # Remove duplicates
+        unique_endpoints = self._deduplicate_endpoints(all_endpoints)
+        unique_endpoints.sort(key=lambda e: (e.path, e.method))
+        
+        logger.info(f"✅ Analysis complete: {len(unique_endpoints)} endpoints from {total_files} files")
+        
+        return unique_endpoints, total_files, total_lines, code_hash.hexdigest()
+    
+    def _extract_groups(self, code: str):
+        """Extract route group definitions"""
+        for match in re.finditer(self.group_pattern, code):
+            group_var = match.group(1)
+            group_path = match.group(2)
+            self.groups[group_var] = group_path
+    
+    def _extract_endpoints(self, code: str, file_path: str = "") -> List[Endpoint]:
+        """Extract endpoints from Go code"""
+        endpoints = []
+        
+        # Extract groups first
+        self._extract_groups(code)
+        
+        # Try all patterns
+        for method_patterns in self.router_patterns.values():
+            for pattern in method_patterns:
+                try:
+                    for match in re.finditer(pattern, code):
+                        path = match.group(1)
+                        handler = match.group(2) if match.lastindex and match.lastindex >= 2 else "unknown"
+                        
+                        # Determine HTTP method
+                        http_method = self._extract_method(match.group(0))
+                        
+                        # Get line number
+                        line_num = code[:match.start()].count('\n') + 1
+                        
+                        # Check if this is a group call
+                        caller = self._extract_caller(match.group(0))
+                        if caller and caller in self.groups:
+                            path = self.groups[caller] + path
+                        
+                        endpoint = Endpoint(
+                            path=path,
+                            method=http_method,
+                            handler_name=handler,
+                            description="",
+                            file_path=file_path,
+                            line_number=line_num,
+                            status=EndpointStatus.ACTIVE.value,
+                        )
+                        
+                        # Extract parameters
+                        self._extract_parameters(endpoint, code, handler)
+                        
+                        endpoints.append(endpoint)
+                
+                except Exception as e:
+                    logger.debug(f"Pattern error: {e}")
+        
+        return endpoints
+    
+    def _extract_method(self, match_str: str) -> str:
+        """Extract HTTP method from matched string"""
+        for method in self.http_methods:
+            if f".{method}(" in match_str or f".{method.capitalize()}(" in match_str:
+                return method
+        return "GET"
+    
+    def _extract_caller(self, match_str: str) -> Optional[str]:
+        """Extract variable that called the method"""
+        parts = match_str.split('.')
+        if len(parts) >= 2:
+            caller = parts[0].strip()
+            if caller in self.groups:
+                return caller
+        return None
+    
+    def _extract_parameters(self, endpoint: Endpoint, code: str, handler_name: str):
+        """Extract parameters from handler function"""
+        if handler_name == "unknown":
+            return
+        
+        # Find handler function
+        handler_patterns = [
+            rf'func\s+\(\w+\s+\*?\w+\)\s+{handler_name}\s*\(',
+            rf'func\s+{handler_name}\s*\(',
+        ]
+        
+        for pattern in handler_patterns:
+            match = re.search(pattern, code)
+            if match:
+                handler_code = code[match.end():match.end() + 2000]
+                
+                # Extract query parameters
+                for m in re.finditer(r'\.Query\("([^"]+)"\)', handler_code):
+                    param_name = m.group(1)
+                    if not any(p.name == param_name for p in endpoint.parameters):
+                        endpoint.parameters.append(
+                            Parameter(name=param_name, location="query", type="string")
+                        )
+                
+                # Extract path parameters
+                for m in re.finditer(r'\.Param\("([^"]+)"\)', handler_code):
+                    param_name = m.group(1)
+                    if not any(p.name == param_name for p in endpoint.parameters):
+                        endpoint.parameters.append(
+                            Parameter(name=param_name, location="path", type="string", required=True)
+                        )
+                
+                # Extract headers
+                for m in re.finditer(r'\.GetHeader\("([^"]+)"\)', handler_code):
+                    param_name = m.group(1)
+                    if not any(p.name == param_name for p in endpoint.parameters):
+                        endpoint.parameters.append(
+                            Parameter(name=param_name, location="header", type="string")
+                        )
+                
+                break
+    
+    @staticmethod
+    def _deduplicate_endpoints(endpoints: List[Endpoint]) -> List[Endpoint]:
+        """Remove duplicate endpoints"""
+        seen = set()
+        unique = []
+        
+        for endpoint in endpoints:
+            key = endpoint.unique_key()
+            if key not in seen:
+                seen.add(key)
+                unique.append(endpoint)
+        
+        return unique

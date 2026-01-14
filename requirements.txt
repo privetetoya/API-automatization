@@ -1,0 +1,13 @@
+# Основные зависимости (пока не требуются)
+# Для HTML генератора
+flask
+# Для API сервера
+fastapi
+uvicorn
+# Для тестирования
+pytest
+pytest-cov
+# Для webhook обработки
+requests
+# Для описания API 
+pyyaml

@@ -1,0 +1,703 @@
+{
+  "version": "v20260107_184520",
+  "timestamp": "2026-01-07T18:45:20.675580",
+  "endpoints_count": 13,
+  "endpoints": [
+    {
+      "path": "/health",
+      "method": "GET",
+      "handler_name": "handler_health",
+      "description": "Endpoint (inline handler)",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 175,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/orders",
+      "method": "GET",
+      "handler_name": "handler_orders",
+      "description": "Endpoint (inline handler)",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 140,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/orders/{id}/status",
+      "method": "GET",
+      "handler_name": "handler_orders_id_status",
+      "description": "Endpoint (inline handler)",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 155,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/orders/{id}/status",
+      "method": "PUT",
+      "handler_name": "handler_orders_id_status",
+      "description": "Endpoint (inline handler)",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 163,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/products",
+      "method": "GET",
+      "handler_name": "handler_products",
+      "description": "Endpoint (inline handler)",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 89,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/products",
+      "method": "POST",
+      "handler_name": "handler_products",
+      "description": "Endpoint (inline handler)",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 116,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/products/{id}",
+      "method": "GET",
+      "handler_name": "handler_products_id",
+      "description": "Endpoint (inline handler)",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 106,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/products/{id}",
+      "method": "PATCH",
+      "handler_name": "handler_products_id",
+      "description": "Endpoint (inline handler)",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 128,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/users",
+      "method": "GET",
+      "handler_name": "handler_users",
+      "description": "Endpoint (inline handler)",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 37,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/users",
+      "method": "POST",
+      "handler_name": "handler_users",
+      "description": "Endpoint (inline handler)",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 59,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/users/{id}",
+      "method": "DELETE",
+      "handler_name": "handler_users_id",
+      "description": "Endpoint (inline handler)",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 80,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/users/{id}",
+      "method": "GET",
+      "handler_name": "handler_users_id",
+      "description": "Endpoint (inline handler)",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 46,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/users/{id}",
+      "method": "PUT",
+      "handler_name": "handler_users_id",
+      "description": "Endpoint (inline handler)",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 71,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    }
+  ],
+  "message": "API analysis",
+  "author": "system",
+  "metadata": {
+    "total_files": 1,
+    "total_lines": 193,
+    "code_checksum": "9e10df4b8ac28cb7165d0cad1bfc3e243c3caa4f4d256201b0e76bd92178a41a",
+    "swagger_spec": {
+      "openapi": "3.0.0",
+      "info": {
+        "title": "REST API",
+        "description": "Auto-generated API documentation",
+        "version": "1.0.0",
+        "x-generated-at": "2026-01-07T18:45:20.675300"
+      },
+      "servers": [
+        {
+          "url": "/api",
+          "description": "API Server"
+        }
+      ],
+      "paths": {
+        "/health": {
+          "get": {
+            "summary": "Endpoint (inline handler)",
+            "description": "Endpoint (inline handler)",
+            "operationId": "get_health",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          }
+        },
+        "/orders": {
+          "get": {
+            "summary": "Endpoint (inline handler)",
+            "description": "Endpoint (inline handler)",
+            "operationId": "get_orders",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          }
+        },
+        "/orders/{id}/status": {
+          "get": {
+            "summary": "Endpoint (inline handler)",
+            "description": "Endpoint (inline handler)",
+            "operationId": "get_orders_{id}_status",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          },
+          "put": {
+            "summary": "Endpoint (inline handler)",
+            "description": "Endpoint (inline handler)",
+            "operationId": "put_orders_{id}_status",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          }
+        },
+        "/products": {
+          "get": {
+            "summary": "Endpoint (inline handler)",
+            "description": "Endpoint (inline handler)",
+            "operationId": "get_products",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          },
+          "post": {
+            "summary": "Endpoint (inline handler)",
+            "description": "Endpoint (inline handler)",
+            "operationId": "post_products",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          }
+        },
+        "/products/{id}": {
+          "get": {
+            "summary": "Endpoint (inline handler)",
+            "description": "Endpoint (inline handler)",
+            "operationId": "get_products_{id}",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          },
+          "patch": {
+            "summary": "Endpoint (inline handler)",
+            "description": "Endpoint (inline handler)",
+            "operationId": "patch_products_{id}",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          }
+        },
+        "/users": {
+          "get": {
+            "summary": "Endpoint (inline handler)",
+            "description": "Endpoint (inline handler)",
+            "operationId": "get_users",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          },
+          "post": {
+            "summary": "Endpoint (inline handler)",
+            "description": "Endpoint (inline handler)",
+            "operationId": "post_users",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          }
+        },
+        "/users/{id}": {
+          "delete": {
+            "summary": "Endpoint (inline handler)",
+            "description": "Endpoint (inline handler)",
+            "operationId": "delete_users_{id}",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          },
+          "get": {
+            "summary": "Endpoint (inline handler)",
+            "description": "Endpoint (inline handler)",
+            "operationId": "get_users_{id}",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          },
+          "put": {
+            "summary": "Endpoint (inline handler)",
+            "description": "Endpoint (inline handler)",
+            "operationId": "put_users_{id}",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          }
+        }
+      },
+      "components": {
+        "schemas": {
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          },
+          "Success": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "tags": [
+        {
+          "name": "default",
+          "description": "default operations"
+        }
+      ]
+    },
+    "source": "privetetoya/test-api-project"
+  }
+}

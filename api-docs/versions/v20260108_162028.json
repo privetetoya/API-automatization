@@ -1,0 +1,786 @@
+{
+  "version": "v20260108_162028",
+  "timestamp": "2026-01-08T16:20:28.624798",
+  "endpoints_count": 9,
+  "endpoints": [
+    {
+      "path": "/api/v1/posts",
+      "method": "GET",
+      "handler_name": "GetPosts",
+      "description": "Retrieve all blog posts with optional filtering",
+      "parameters": [],
+      "responses": [
+        {
+          "status_code": 200,
+          "description": "List of posts retrieved successfully",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 500,
+          "description": "Internal server error",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [],
+      "file_path": "example_api.go",
+      "line_number": 242,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "Retrieve all blog posts with optional filtering",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": true
+    },
+    {
+      "path": "/api/v1/posts/{id}",
+      "method": "GET",
+      "handler_name": "GetPostByID",
+      "description": "Retrieve a specific blog post by its ID",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "path",
+          "location": "path",
+          "required": true,
+          "description": "Path parameter: id",
+          "example": null,
+          "enum": [],
+          "format": "",
+          "default": null
+        }
+      ],
+      "responses": [
+        {
+          "status_code": 200,
+          "description": "Post found successfully",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 404,
+          "description": "Post not found",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [],
+      "file_path": "example_api.go",
+      "line_number": 243,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "Retrieve a specific blog post by its ID",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": true
+    },
+    {
+      "path": "/api/v1/users",
+      "method": "GET",
+      "handler_name": "GetUsers",
+      "description": "Retrieve a list of all users in the system with pagination",
+      "parameters": [],
+      "responses": [
+        {
+          "status_code": 200,
+          "description": "List of users retrieved successfully",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 500,
+          "description": "Internal server error",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [],
+      "file_path": "example_api.go",
+      "line_number": 235,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "Retrieve a list of all users in the system with pagination",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": true
+    },
+    {
+      "path": "/api/v1/users",
+      "method": "POST",
+      "handler_name": "CreateUser",
+      "description": "Add a new user to the system",
+      "parameters": [],
+      "responses": [
+        {
+          "status_code": 201,
+          "description": "User created successfully",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 400,
+          "description": "Invalid input provided",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 409,
+          "description": "User already exists",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 500,
+          "description": "Internal server error",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [],
+      "file_path": "example_api.go",
+      "line_number": 236,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "Add a new user to the system",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": true
+    },
+    {
+      "path": "/api/v1/users/{id}",
+      "method": "DELETE",
+      "handler_name": "DeleteUser",
+      "description": "Remove a user from the system",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "path",
+          "location": "path",
+          "required": true,
+          "description": "Path parameter: id",
+          "example": null,
+          "enum": [],
+          "format": "",
+          "default": null
+        }
+      ],
+      "responses": [
+        {
+          "status_code": 404,
+          "description": "User not found",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 500,
+          "description": "Internal server error",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [],
+      "file_path": "example_api.go",
+      "line_number": 239,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "Remove a user from the system",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": true
+    },
+    {
+      "path": "/api/v1/users/{id}",
+      "method": "GET",
+      "handler_name": "GetUserByID",
+      "description": "Retrieve a specific user by their unique ID",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "path",
+          "location": "path",
+          "required": true,
+          "description": "Path parameter: id",
+          "example": null,
+          "enum": [],
+          "format": "",
+          "default": null
+        }
+      ],
+      "responses": [
+        {
+          "status_code": 200,
+          "description": "User found successfully",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 404,
+          "description": "User not found",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 400,
+          "description": "Invalid user ID",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [],
+      "file_path": "example_api.go",
+      "line_number": 237,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "Retrieve a specific user by their unique ID",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": true
+    },
+    {
+      "path": "/api/v1/users/{id}",
+      "method": "PUT",
+      "handler_name": "UpdateUser",
+      "description": "Update information for an existing user",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "path",
+          "location": "path",
+          "required": true,
+          "description": "Path parameter: id",
+          "example": null,
+          "enum": [],
+          "format": "",
+          "default": null
+        }
+      ],
+      "responses": [
+        {
+          "status_code": 200,
+          "description": "User updated successfully",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 404,
+          "description": "User not found",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 400,
+          "description": "Invalid input provided",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 500,
+          "description": "Internal server error",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [],
+      "file_path": "example_api.go",
+      "line_number": 238,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "Update information for an existing user",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": true
+    },
+    {
+      "path": "/api/version",
+      "method": "GET",
+      "handler_name": "GetVersion",
+      "description": "Get the current version of the API",
+      "parameters": [],
+      "responses": [
+        {
+          "status_code": 200,
+          "description": "Version information",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [],
+      "file_path": "example_api.go",
+      "line_number": 230,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "Get the current version of the API",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": true
+    },
+    {
+      "path": "/health",
+      "method": "GET",
+      "handler_name": "HealthCheck",
+      "description": "Check if the API is running",
+      "parameters": [],
+      "responses": [
+        {
+          "status_code": 200,
+          "description": "API is healthy",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [],
+      "file_path": "example_api.go",
+      "line_number": 229,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "Check if the API is running",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": true
+    }
+  ],
+  "message": "API analysis",
+  "author": "system",
+  "metadata": {
+    "total_files": 1,
+    "total_lines": 249,
+    "code_checksum": "3b972dcda9f04adaa2f41a6eb7491d131cdde497cad31d2cc2f04c41ad0f06fc",
+    "swagger_spec": {
+      "openapi": "3.0.0",
+      "info": {
+        "title": "REST API",
+        "description": "Auto-generated API documentation",
+        "version": "1.0.0",
+        "x-generated-at": "2026-01-08T16:20:28.624498"
+      },
+      "servers": [
+        {
+          "url": "/api",
+          "description": "API Server"
+        }
+      ],
+      "paths": {
+        "/api/v1/posts": {
+          "get": {
+            "summary": "Retrieve all blog posts with optional filtering",
+            "description": "Retrieve all blog posts with optional filtering",
+            "operationId": "get_api_v1_posts",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "List of posts retrieved successfully"
+              },
+              "500": {
+                "description": "Internal server error"
+              }
+            },
+            "x-has-documentation": true,
+            "x-accept": [
+              "json"
+            ],
+            "x-produce": [
+              "json"
+            ]
+          }
+        },
+        "/api/v1/posts/{id}": {
+          "get": {
+            "summary": "Retrieve a specific blog post by its ID",
+            "description": "Retrieve a specific blog post by its ID",
+            "operationId": "get_api_v1_posts_{id}",
+            "tags": [
+              "default"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "path"
+                },
+                "description": "Path parameter: id"
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Post found successfully"
+              },
+              "404": {
+                "description": "Post not found"
+              }
+            },
+            "x-has-documentation": true,
+            "x-accept": [
+              "json"
+            ],
+            "x-produce": [
+              "json"
+            ]
+          }
+        },
+        "/api/v1/users": {
+          "get": {
+            "summary": "Retrieve a list of all users in the system with pagination",
+            "description": "Retrieve a list of all users in the system with pagination",
+            "operationId": "get_api_v1_users",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "List of users retrieved successfully"
+              },
+              "500": {
+                "description": "Internal server error"
+              }
+            },
+            "x-has-documentation": true,
+            "x-accept": [
+              "json"
+            ],
+            "x-produce": [
+              "json"
+            ]
+          },
+          "post": {
+            "summary": "Add a new user to the system",
+            "description": "Add a new user to the system",
+            "operationId": "post_api_v1_users",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "201": {
+                "description": "User created successfully"
+              },
+              "400": {
+                "description": "Invalid input provided"
+              },
+              "409": {
+                "description": "User already exists"
+              },
+              "500": {
+                "description": "Internal server error"
+              }
+            },
+            "x-has-documentation": true,
+            "x-accept": [
+              "json"
+            ],
+            "x-produce": [
+              "json"
+            ]
+          }
+        },
+        "/api/v1/users/{id}": {
+          "delete": {
+            "summary": "Remove a user from the system",
+            "description": "Remove a user from the system",
+            "operationId": "delete_api_v1_users_{id}",
+            "tags": [
+              "default"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "path"
+                },
+                "description": "Path parameter: id"
+              }
+            ],
+            "responses": {
+              "404": {
+                "description": "User not found"
+              },
+              "500": {
+                "description": "Internal server error"
+              }
+            },
+            "x-has-documentation": true,
+            "x-accept": [
+              "json"
+            ],
+            "x-produce": [
+              "json"
+            ]
+          },
+          "get": {
+            "summary": "Retrieve a specific user by their unique ID",
+            "description": "Retrieve a specific user by their unique ID",
+            "operationId": "get_api_v1_users_{id}",
+            "tags": [
+              "default"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "path"
+                },
+                "description": "Path parameter: id"
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "User found successfully"
+              },
+              "404": {
+                "description": "User not found"
+              },
+              "400": {
+                "description": "Invalid user ID"
+              }
+            },
+            "x-has-documentation": true,
+            "x-accept": [
+              "json"
+            ],
+            "x-produce": [
+              "json"
+            ]
+          },
+          "put": {
+            "summary": "Update information for an existing user",
+            "description": "Update information for an existing user",
+            "operationId": "put_api_v1_users_{id}",
+            "tags": [
+              "default"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "path"
+                },
+                "description": "Path parameter: id"
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "User updated successfully"
+              },
+              "404": {
+                "description": "User not found"
+              },
+              "400": {
+                "description": "Invalid input provided"
+              },
+              "500": {
+                "description": "Internal server error"
+              }
+            },
+            "x-has-documentation": true,
+            "x-accept": [
+              "json"
+            ],
+            "x-produce": [
+              "json"
+            ]
+          }
+        },
+        "/api/version": {
+          "get": {
+            "summary": "Get the current version of the API",
+            "description": "Get the current version of the API",
+            "operationId": "get_api_version",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Version information"
+              }
+            },
+            "x-has-documentation": true,
+            "x-accept": [
+              "json"
+            ],
+            "x-produce": [
+              "json"
+            ]
+          }
+        },
+        "/health": {
+          "get": {
+            "summary": "Check if the API is running",
+            "description": "Check if the API is running",
+            "operationId": "get_health",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "API is healthy"
+              }
+            },
+            "x-has-documentation": true,
+            "x-accept": [
+              "json"
+            ],
+            "x-produce": [
+              "json"
+            ]
+          }
+        }
+      },
+      "components": {
+        "schemas": {
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          },
+          "Success": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "tags": [
+        {
+          "name": "default",
+          "description": "default operations"
+        }
+      ]
+    },
+    "source": "privetetoya/test-api"
+  }
+}

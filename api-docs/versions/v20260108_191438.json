@@ -1,0 +1,842 @@
+{
+  "version": "v20260108_191438",
+  "timestamp": "2026-01-08T19:14:38.033201",
+  "endpoints_count": 9,
+  "endpoints": [
+    {
+      "path": "/api/v1/posts",
+      "method": "GET",
+      "handler_name": "GetPosts",
+      "description": "Get all posts",
+      "parameters": [
+        {
+          "name": "author_id",
+          "type": "integer",
+          "location": "query",
+          "required": false,
+          "description": "Filter posts by author ID",
+          "example": null,
+          "enum": null,
+          "format": "",
+          "default": "10"
+        }
+      ],
+      "responses": [
+        {
+          "status_code": 200,
+          "description": "List of posts retrieved successfully",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 500,
+          "description": "Internal server error",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [
+        "Posts"
+      ],
+      "file_path": "example_api.go",
+      "line_number": 242,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": false
+    },
+    {
+      "path": "/api/v1/posts/{id}",
+      "method": "GET",
+      "handler_name": "GetPostByID",
+      "description": "Get post by ID",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "integer",
+          "location": "path",
+          "required": true,
+          "description": "Post ID",
+          "example": null,
+          "enum": null,
+          "format": "",
+          "default": null
+        }
+      ],
+      "responses": [
+        {
+          "status_code": 200,
+          "description": "Post found successfully",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 404,
+          "description": "Post not found",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [
+        "Posts"
+      ],
+      "file_path": "example_api.go",
+      "line_number": 243,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": false
+    },
+    {
+      "path": "/api/v1/users",
+      "method": "GET",
+      "handler_name": "GetUsers",
+      "description": "Get all users",
+      "parameters": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "required": false,
+          "description": "Limit number of results",
+          "example": null,
+          "enum": null,
+          "format": "",
+          "default": "10"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "location": "query",
+          "required": false,
+          "description": "Offset for pagination",
+          "example": null,
+          "enum": null,
+          "format": "",
+          "default": "0"
+        }
+      ],
+      "responses": [
+        {
+          "status_code": 200,
+          "description": "List of users retrieved successfully",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 500,
+          "description": "Internal server error",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [
+        "Users"
+      ],
+      "file_path": "example_api.go",
+      "line_number": 235,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": false
+    },
+    {
+      "path": "/api/v1/users",
+      "method": "POST",
+      "handler_name": "CreateUser",
+      "description": "Create a new user",
+      "parameters": [
+        {
+          "name": "user",
+          "type": "createuserrequest",
+          "location": "body",
+          "required": true,
+          "description": "User object that needs to be added",
+          "example": null,
+          "enum": null,
+          "format": "",
+          "default": null
+        }
+      ],
+      "responses": [
+        {
+          "status_code": 201,
+          "description": "User created successfully",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 400,
+          "description": "Invalid input provided",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 409,
+          "description": "User already exists",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 500,
+          "description": "Internal server error",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [
+        "Users"
+      ],
+      "file_path": "example_api.go",
+      "line_number": 236,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": false
+    },
+    {
+      "path": "/api/v1/users/{id}",
+      "method": "DELETE",
+      "handler_name": "DeleteUser",
+      "description": "Delete user",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "integer",
+          "location": "path",
+          "required": true,
+          "description": "User ID",
+          "example": null,
+          "enum": null,
+          "format": "",
+          "default": null
+        }
+      ],
+      "responses": [
+        {
+          "status_code": 404,
+          "description": "User not found",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 500,
+          "description": "Internal server error",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [
+        "Users"
+      ],
+      "file_path": "example_api.go",
+      "line_number": 239,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": false
+    },
+    {
+      "path": "/api/v1/users/{id}",
+      "method": "GET",
+      "handler_name": "GetUserByID",
+      "description": "Get user by ID",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "integer",
+          "location": "path",
+          "required": true,
+          "description": "User ID",
+          "example": null,
+          "enum": null,
+          "format": "",
+          "default": null
+        }
+      ],
+      "responses": [
+        {
+          "status_code": 200,
+          "description": "User found successfully",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 404,
+          "description": "User not found",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 400,
+          "description": "Invalid user ID",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [
+        "Users"
+      ],
+      "file_path": "example_api.go",
+      "line_number": 237,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": false
+    },
+    {
+      "path": "/api/v1/users/{id}",
+      "method": "PUT",
+      "handler_name": "UpdateUser",
+      "description": "Update user",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "integer",
+          "location": "path",
+          "required": true,
+          "description": "User ID",
+          "example": null,
+          "enum": null,
+          "format": "",
+          "default": null
+        }
+      ],
+      "responses": [
+        {
+          "status_code": 200,
+          "description": "User updated successfully",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 404,
+          "description": "User not found",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 400,
+          "description": "Invalid input provided",
+          "schema": null,
+          "example": null
+        },
+        {
+          "status_code": 500,
+          "description": "Internal server error",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [
+        "Users"
+      ],
+      "file_path": "example_api.go",
+      "line_number": 238,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": false
+    },
+    {
+      "path": "/api/version",
+      "method": "GET",
+      "handler_name": "GetVersion",
+      "description": "Get API version",
+      "parameters": [],
+      "responses": [
+        {
+          "status_code": 200,
+          "description": "Version information",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [
+        "Info"
+      ],
+      "file_path": "example_api.go",
+      "line_number": 230,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": false
+    },
+    {
+      "path": "/health",
+      "method": "GET",
+      "handler_name": "HealthCheck",
+      "description": "Health check",
+      "parameters": [],
+      "responses": [
+        {
+          "status_code": 200,
+          "description": "API is healthy",
+          "schema": null,
+          "example": null
+        }
+      ],
+      "tags": [
+        "Health"
+      ],
+      "file_path": "example_api.go",
+      "line_number": 229,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": "",
+      "swaggo_summary": "",
+      "swaggo_description": "",
+      "swaggo_metadata": {
+        "accept": [
+          "json"
+        ],
+        "produce": [
+          "json"
+        ],
+        "deprecated": false,
+        "security": {}
+      },
+      "has_swaggo_annotations": false
+    }
+  ],
+  "message": "API analysis",
+  "author": "system",
+  "metadata": {
+    "total_files": 1,
+    "total_lines": 249,
+    "code_checksum": "3b972dcda9f04adaa2f41a6eb7491d131cdde497cad31d2cc2f04c41ad0f06fc",
+    "swagger_spec": {
+      "openapi": "3.0.0",
+      "info": {
+        "title": "REST API",
+        "description": "Auto-generated API documentation",
+        "version": "1.0.0",
+        "x-generated-at": "2026-01-08T19:14:38.032908"
+      },
+      "servers": [
+        {
+          "url": "/api",
+          "description": "API Server"
+        }
+      ],
+      "paths": {
+        "/api/v1/posts": {
+          "get": {
+            "summary": "Get all posts",
+            "description": "Get all posts",
+            "operationId": "get_api_v1_posts",
+            "tags": [
+              "Posts"
+            ],
+            "parameters": [
+              {
+                "name": "author_id",
+                "in": "query",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "default": "10"
+                },
+                "description": "Filter posts by author ID"
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "List of posts retrieved successfully"
+              },
+              "500": {
+                "description": "Internal server error"
+              }
+            }
+          }
+        },
+        "/api/v1/posts/{id}": {
+          "get": {
+            "summary": "Get post by ID",
+            "description": "Get post by ID",
+            "operationId": "get_api_v1_posts_{id}",
+            "tags": [
+              "Posts"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Post ID"
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Post found successfully"
+              },
+              "404": {
+                "description": "Post not found"
+              }
+            }
+          }
+        },
+        "/api/v1/users": {
+          "get": {
+            "summary": "Get all users",
+            "description": "Get all users",
+            "operationId": "get_api_v1_users",
+            "tags": [
+              "Users"
+            ],
+            "parameters": [
+              {
+                "name": "limit",
+                "in": "query",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "default": "10"
+                },
+                "description": "Limit number of results"
+              },
+              {
+                "name": "offset",
+                "in": "query",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "default": "0"
+                },
+                "description": "Offset for pagination"
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "List of users retrieved successfully"
+              },
+              "500": {
+                "description": "Internal server error"
+              }
+            }
+          },
+          "post": {
+            "summary": "Create a new user",
+            "description": "Create a new user",
+            "operationId": "post_api_v1_users",
+            "tags": [
+              "Users"
+            ],
+            "parameters": [
+              {
+                "name": "user",
+                "in": "body",
+                "required": true,
+                "schema": {
+                  "type": "createuserrequest"
+                },
+                "description": "User object that needs to be added"
+              }
+            ],
+            "responses": {
+              "201": {
+                "description": "User created successfully"
+              },
+              "400": {
+                "description": "Invalid input provided"
+              },
+              "409": {
+                "description": "User already exists"
+              },
+              "500": {
+                "description": "Internal server error"
+              }
+            }
+          }
+        },
+        "/api/v1/users/{id}": {
+          "delete": {
+            "summary": "Delete user",
+            "description": "Delete user",
+            "operationId": "delete_api_v1_users_{id}",
+            "tags": [
+              "Users"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "User ID"
+              }
+            ],
+            "responses": {
+              "404": {
+                "description": "User not found"
+              },
+              "500": {
+                "description": "Internal server error"
+              }
+            }
+          },
+          "get": {
+            "summary": "Get user by ID",
+            "description": "Get user by ID",
+            "operationId": "get_api_v1_users_{id}",
+            "tags": [
+              "Users"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "User ID"
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "User found successfully"
+              },
+              "404": {
+                "description": "User not found"
+              },
+              "400": {
+                "description": "Invalid user ID"
+              }
+            }
+          },
+          "put": {
+            "summary": "Update user",
+            "description": "Update user",
+            "operationId": "put_api_v1_users_{id}",
+            "tags": [
+              "Users"
+            ],
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "User ID"
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "User updated successfully"
+              },
+              "404": {
+                "description": "User not found"
+              },
+              "400": {
+                "description": "Invalid input provided"
+              },
+              "500": {
+                "description": "Internal server error"
+              }
+            }
+          }
+        },
+        "/api/version": {
+          "get": {
+            "summary": "Get API version",
+            "description": "Get API version",
+            "operationId": "get_api_version",
+            "tags": [
+              "Info"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Version information"
+              }
+            }
+          }
+        },
+        "/health": {
+          "get": {
+            "summary": "Health check",
+            "description": "Health check",
+            "operationId": "get_health",
+            "tags": [
+              "Health"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "API is healthy"
+              }
+            }
+          }
+        }
+      },
+      "components": {
+        "schemas": {
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          },
+          "Success": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "tags": [
+        {
+          "name": "Health",
+          "description": "Health operations"
+        },
+        {
+          "name": "Info",
+          "description": "Info operations"
+        },
+        {
+          "name": "Posts",
+          "description": "Posts operations"
+        },
+        {
+          "name": "Users",
+          "description": "Users operations"
+        }
+      ]
+    },
+    "source": "privetetoya/test-api"
+  }
+}

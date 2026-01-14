@@ -1,0 +1,703 @@
+{
+  "version": "v20260107_184740",
+  "timestamp": "2026-01-07T18:47:40.436476",
+  "endpoints_count": 13,
+  "endpoints": [
+    {
+      "path": "/health",
+      "method": "GET",
+      "handler_name": "func",
+      "description": "GET /health",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 175,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/orders",
+      "method": "GET",
+      "handler_name": "func",
+      "description": "GET /orders",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 140,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/orders/{id}/status",
+      "method": "GET",
+      "handler_name": "func",
+      "description": "GET /orders/{id}/status",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 155,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/orders/{id}/status",
+      "method": "PUT",
+      "handler_name": "func",
+      "description": "PUT /orders/{id}/status",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 163,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/products",
+      "method": "GET",
+      "handler_name": "func",
+      "description": "GET /products",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 89,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/products",
+      "method": "POST",
+      "handler_name": "func",
+      "description": "POST /products",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 116,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/products/{id}",
+      "method": "GET",
+      "handler_name": "func",
+      "description": "GET /products/{id}",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 106,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/products/{id}",
+      "method": "PATCH",
+      "handler_name": "func",
+      "description": "PATCH /products/{id}",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 128,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/users",
+      "method": "GET",
+      "handler_name": "func",
+      "description": "GET /users",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 37,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/users",
+      "method": "POST",
+      "handler_name": "func",
+      "description": "POST /users",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 59,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/users/{id}",
+      "method": "DELETE",
+      "handler_name": "func",
+      "description": "DELETE /users/{id}",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 80,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/users/{id}",
+      "method": "GET",
+      "handler_name": "func",
+      "description": "GET /users/{id}",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 46,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    },
+    {
+      "path": "/users/{id}",
+      "method": "PUT",
+      "handler_name": "func",
+      "description": "PUT /users/{id}",
+      "parameters": [],
+      "responses": [],
+      "tags": [],
+      "file_path": "main.go",
+      "line_number": 71,
+      "status": "active",
+      "deprecated": false,
+      "added_version": "",
+      "deleted_version": null,
+      "last_modified": ""
+    }
+  ],
+  "message": "API analysis",
+  "author": "system",
+  "metadata": {
+    "total_files": 1,
+    "total_lines": 193,
+    "code_checksum": "9e10df4b8ac28cb7165d0cad1bfc3e243c3caa4f4d256201b0e76bd92178a41a",
+    "swagger_spec": {
+      "openapi": "3.0.0",
+      "info": {
+        "title": "REST API",
+        "description": "Auto-generated API documentation",
+        "version": "1.0.0",
+        "x-generated-at": "2026-01-07T18:47:40.436098"
+      },
+      "servers": [
+        {
+          "url": "/api",
+          "description": "API Server"
+        }
+      ],
+      "paths": {
+        "/health": {
+          "get": {
+            "summary": "GET /health",
+            "description": "GET /health",
+            "operationId": "get_health",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          }
+        },
+        "/orders": {
+          "get": {
+            "summary": "GET /orders",
+            "description": "GET /orders",
+            "operationId": "get_orders",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          }
+        },
+        "/orders/{id}/status": {
+          "get": {
+            "summary": "GET /orders/{id}/status",
+            "description": "GET /orders/{id}/status",
+            "operationId": "get_orders_{id}_status",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          },
+          "put": {
+            "summary": "PUT /orders/{id}/status",
+            "description": "PUT /orders/{id}/status",
+            "operationId": "put_orders_{id}_status",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          }
+        },
+        "/products": {
+          "get": {
+            "summary": "GET /products",
+            "description": "GET /products",
+            "operationId": "get_products",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          },
+          "post": {
+            "summary": "POST /products",
+            "description": "POST /products",
+            "operationId": "post_products",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          }
+        },
+        "/products/{id}": {
+          "get": {
+            "summary": "GET /products/{id}",
+            "description": "GET /products/{id}",
+            "operationId": "get_products_{id}",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          },
+          "patch": {
+            "summary": "PATCH /products/{id}",
+            "description": "PATCH /products/{id}",
+            "operationId": "patch_products_{id}",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          }
+        },
+        "/users": {
+          "get": {
+            "summary": "GET /users",
+            "description": "GET /users",
+            "operationId": "get_users",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          },
+          "post": {
+            "summary": "POST /users",
+            "description": "POST /users",
+            "operationId": "post_users",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          }
+        },
+        "/users/{id}": {
+          "delete": {
+            "summary": "DELETE /users/{id}",
+            "description": "DELETE /users/{id}",
+            "operationId": "delete_users_{id}",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          },
+          "get": {
+            "summary": "GET /users/{id}",
+            "description": "GET /users/{id}",
+            "operationId": "get_users_{id}",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          },
+          "put": {
+            "summary": "PUT /users/{id}",
+            "description": "PUT /users/{id}",
+            "operationId": "put_users_{id}",
+            "tags": [
+              "default"
+            ],
+            "parameters": [],
+            "responses": {
+              "200": {
+                "description": "Success",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Bad Request"
+              },
+              "500": {
+                "description": "Internal Server Error"
+              }
+            }
+          }
+        }
+      },
+      "components": {
+        "schemas": {
+          "Error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          },
+          "Success": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "tags": [
+        {
+          "name": "default",
+          "description": "default operations"
+        }
+      ]
+    },
+    "source": "privetetoya/test-api-project"
+  }
+}

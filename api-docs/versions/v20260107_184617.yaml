@@ -1,0 +1,504 @@
+author: system
+endpoints:
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Endpoint (inline handler)
+  file_path: main.go
+  handler_name: handler_health
+  last_modified: ''
+  line_number: 175
+  method: GET
+  parameters: []
+  path: /health
+  responses: []
+  status: active
+  tags: []
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Endpoint (inline handler)
+  file_path: main.go
+  handler_name: handler_orders
+  last_modified: ''
+  line_number: 140
+  method: GET
+  parameters: []
+  path: /orders
+  responses: []
+  status: active
+  tags: []
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Endpoint (inline handler)
+  file_path: main.go
+  handler_name: handler_orders_id_status
+  last_modified: ''
+  line_number: 155
+  method: GET
+  parameters: []
+  path: /orders/{id}/status
+  responses: []
+  status: active
+  tags: []
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Endpoint (inline handler)
+  file_path: main.go
+  handler_name: handler_orders_id_status
+  last_modified: ''
+  line_number: 163
+  method: PUT
+  parameters: []
+  path: /orders/{id}/status
+  responses: []
+  status: active
+  tags: []
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Endpoint (inline handler)
+  file_path: main.go
+  handler_name: handler_products
+  last_modified: ''
+  line_number: 89
+  method: GET
+  parameters: []
+  path: /products
+  responses: []
+  status: active
+  tags: []
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Endpoint (inline handler)
+  file_path: main.go
+  handler_name: handler_products
+  last_modified: ''
+  line_number: 116
+  method: POST
+  parameters: []
+  path: /products
+  responses: []
+  status: active
+  tags: []
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Endpoint (inline handler)
+  file_path: main.go
+  handler_name: handler_products_id
+  last_modified: ''
+  line_number: 106
+  method: GET
+  parameters: []
+  path: /products/{id}
+  responses: []
+  status: active
+  tags: []
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Endpoint (inline handler)
+  file_path: main.go
+  handler_name: handler_products_id
+  last_modified: ''
+  line_number: 128
+  method: PATCH
+  parameters: []
+  path: /products/{id}
+  responses: []
+  status: active
+  tags: []
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Endpoint (inline handler)
+  file_path: main.go
+  handler_name: handler_users
+  last_modified: ''
+  line_number: 37
+  method: GET
+  parameters: []
+  path: /users
+  responses: []
+  status: active
+  tags: []
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Endpoint (inline handler)
+  file_path: main.go
+  handler_name: handler_users
+  last_modified: ''
+  line_number: 59
+  method: POST
+  parameters: []
+  path: /users
+  responses: []
+  status: active
+  tags: []
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Endpoint (inline handler)
+  file_path: main.go
+  handler_name: handler_users_id
+  last_modified: ''
+  line_number: 80
+  method: DELETE
+  parameters: []
+  path: /users/{id}
+  responses: []
+  status: active
+  tags: []
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Endpoint (inline handler)
+  file_path: main.go
+  handler_name: handler_users_id
+  last_modified: ''
+  line_number: 46
+  method: GET
+  parameters: []
+  path: /users/{id}
+  responses: []
+  status: active
+  tags: []
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Endpoint (inline handler)
+  file_path: main.go
+  handler_name: handler_users_id
+  last_modified: ''
+  line_number: 71
+  method: PUT
+  parameters: []
+  path: /users/{id}
+  responses: []
+  status: active
+  tags: []
+endpoints_count: 13
+message: API analysis
+metadata:
+  code_checksum: 9e10df4b8ac28cb7165d0cad1bfc3e243c3caa4f4d256201b0e76bd92178a41a
+  source: privetetoya/test-api-project
+  swagger_spec:
+    components:
+      schemas:
+        Error:
+          properties:
+            code:
+              type: integer
+            message:
+              type: string
+          required:
+          - code
+          - message
+          type: object
+        Success:
+          properties:
+            data:
+              type: object
+          type: object
+    info:
+      description: Auto-generated API documentation
+      title: REST API
+      version: 1.0.0
+      x-generated-at: '2026-01-07T18:46:17.610825'
+    openapi: 3.0.0
+    paths:
+      /health:
+        get:
+          description: Endpoint (inline handler)
+          operationId: get_health
+          parameters: []
+          responses:
+            '200':
+              content:
+                application/json:
+                  schema:
+                    properties:
+                      data:
+                        type: object
+                    type: object
+              description: Success
+            '400':
+              description: Bad Request
+            '500':
+              description: Internal Server Error
+          summary: Endpoint (inline handler)
+          tags:
+          - default
+      /orders:
+        get:
+          description: Endpoint (inline handler)
+          operationId: get_orders
+          parameters: []
+          responses:
+            '200':
+              content:
+                application/json:
+                  schema:
+                    properties:
+                      data:
+                        type: object
+                    type: object
+              description: Success
+            '400':
+              description: Bad Request
+            '500':
+              description: Internal Server Error
+          summary: Endpoint (inline handler)
+          tags:
+          - default
+      /orders/{id}/status:
+        get:
+          description: Endpoint (inline handler)
+          operationId: get_orders_{id}_status
+          parameters: []
+          responses:
+            '200':
+              content:
+                application/json:
+                  schema:
+                    properties:
+                      data:
+                        type: object
+                    type: object
+              description: Success
+            '400':
+              description: Bad Request
+            '500':
+              description: Internal Server Error
+          summary: Endpoint (inline handler)
+          tags:
+          - default
+        put:
+          description: Endpoint (inline handler)
+          operationId: put_orders_{id}_status
+          parameters: []
+          responses:
+            '200':
+              content:
+                application/json:
+                  schema:
+                    properties:
+                      data:
+                        type: object
+                    type: object
+              description: Success
+            '400':
+              description: Bad Request
+            '500':
+              description: Internal Server Error
+          summary: Endpoint (inline handler)
+          tags:
+          - default
+      /products:
+        get:
+          description: Endpoint (inline handler)
+          operationId: get_products
+          parameters: []
+          responses:
+            '200':
+              content:
+                application/json:
+                  schema:
+                    properties:
+                      data:
+                        type: object
+                    type: object
+              description: Success
+            '400':
+              description: Bad Request
+            '500':
+              description: Internal Server Error
+          summary: Endpoint (inline handler)
+          tags:
+          - default
+        post:
+          description: Endpoint (inline handler)
+          operationId: post_products
+          parameters: []
+          responses:
+            '200':
+              content:
+                application/json:
+                  schema:
+                    properties:
+                      data:
+                        type: object
+                    type: object
+              description: Success
+            '400':
+              description: Bad Request
+            '500':
+              description: Internal Server Error
+          summary: Endpoint (inline handler)
+          tags:
+          - default
+      /products/{id}:
+        get:
+          description: Endpoint (inline handler)
+          operationId: get_products_{id}
+          parameters: []
+          responses:
+            '200':
+              content:
+                application/json:
+                  schema:
+                    properties:
+                      data:
+                        type: object
+                    type: object
+              description: Success
+            '400':
+              description: Bad Request
+            '500':
+              description: Internal Server Error
+          summary: Endpoint (inline handler)
+          tags:
+          - default
+        patch:
+          description: Endpoint (inline handler)
+          operationId: patch_products_{id}
+          parameters: []
+          responses:
+            '200':
+              content:
+                application/json:
+                  schema:
+                    properties:
+                      data:
+                        type: object
+                    type: object
+              description: Success
+            '400':
+              description: Bad Request
+            '500':
+              description: Internal Server Error
+          summary: Endpoint (inline handler)
+          tags:
+          - default
+      /users:
+        get:
+          description: Endpoint (inline handler)
+          operationId: get_users
+          parameters: []
+          responses:
+            '200':
+              content:
+                application/json:
+                  schema:
+                    properties:
+                      data:
+                        type: object
+                    type: object
+              description: Success
+            '400':
+              description: Bad Request
+            '500':
+              description: Internal Server Error
+          summary: Endpoint (inline handler)
+          tags:
+          - default
+        post:
+          description: Endpoint (inline handler)
+          operationId: post_users
+          parameters: []
+          responses:
+            '200':
+              content:
+                application/json:
+                  schema:
+                    properties:
+                      data:
+                        type: object
+                    type: object
+              description: Success
+            '400':
+              description: Bad Request
+            '500':
+              description: Internal Server Error
+          summary: Endpoint (inline handler)
+          tags:
+          - default
+      /users/{id}:
+        delete:
+          description: Endpoint (inline handler)
+          operationId: delete_users_{id}
+          parameters: []
+          responses:
+            '200':
+              content:
+                application/json:
+                  schema:
+                    properties:
+                      data:
+                        type: object
+                    type: object
+              description: Success
+            '400':
+              description: Bad Request
+            '500':
+              description: Internal Server Error
+          summary: Endpoint (inline handler)
+          tags:
+          - default
+        get:
+          description: Endpoint (inline handler)
+          operationId: get_users_{id}
+          parameters: []
+          responses:
+            '200':
+              content:
+                application/json:
+                  schema:
+                    properties:
+                      data:
+                        type: object
+                    type: object
+              description: Success
+            '400':
+              description: Bad Request
+            '500':
+              description: Internal Server Error
+          summary: Endpoint (inline handler)
+          tags:
+          - default
+        put:
+          description: Endpoint (inline handler)
+          operationId: put_users_{id}
+          parameters: []
+          responses:
+            '200':
+              content:
+                application/json:
+                  schema:
+                    properties:
+                      data:
+                        type: object
+                    type: object
+              description: Success
+            '400':
+              description: Bad Request
+            '500':
+              description: Internal Server Error
+          summary: Endpoint (inline handler)
+          tags:
+          - default
+    servers:
+    - description: API Server
+      url: /api
+    tags:
+    - description: default operations
+      name: default
+  total_files: 1
+  total_lines: 193
+timestamp: '2026-01-07T18:46:17.611115'
+version: v20260107_184617

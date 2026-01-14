@@ -1,0 +1,650 @@
+author: system
+endpoints:
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Get all posts
+  file_path: example_api.go
+  handler_name: GetPosts
+  has_swaggo_annotations: true
+  last_modified: ''
+  line_number: 242
+  method: GET
+  parameters:
+  - default: 10
+    description: Filter posts by author ID
+    enum: []
+    example: null
+    format: ''
+    location: query
+    name: author_id
+    required: false
+    type: integer
+  path: /api/v1/posts
+  responses:
+  - description: List of posts retrieved successfully
+    example: null
+    schema: null
+    status_code: 200
+  - description: Internal server error
+    example: null
+    schema: null
+    status_code: 500
+  status: active
+  swaggo_description: Retrieve all blog posts with optional filtering
+  swaggo_metadata:
+    accept:
+    - json
+    deprecated: false
+    produce:
+    - json
+    security: {}
+  swaggo_summary: Get all posts
+  tags:
+  - Posts
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Get post by ID
+  file_path: example_api.go
+  handler_name: GetPostByID
+  has_swaggo_annotations: true
+  last_modified: ''
+  line_number: 243
+  method: GET
+  parameters:
+  - default: null
+    description: Post ID
+    enum: []
+    example: null
+    format: ''
+    location: path
+    name: id
+    required: true
+    type: integer
+  path: /api/v1/posts/{id}
+  responses:
+  - description: Post found successfully
+    example: null
+    schema: null
+    status_code: 200
+  - description: Post not found
+    example: null
+    schema: null
+    status_code: 404
+  status: active
+  swaggo_description: Retrieve a specific blog post by its ID
+  swaggo_metadata:
+    accept:
+    - json
+    deprecated: false
+    produce:
+    - json
+    security: {}
+  swaggo_summary: Get post by ID
+  tags:
+  - Posts
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Get all users
+  file_path: example_api.go
+  handler_name: GetUsers
+  has_swaggo_annotations: true
+  last_modified: ''
+  line_number: 235
+  method: GET
+  parameters:
+  - default: 10
+    description: Limit number of results
+    enum: []
+    example: null
+    format: ''
+    location: query
+    name: limit
+    required: false
+    type: integer
+  - default: 0
+    description: Offset for pagination
+    enum: []
+    example: null
+    format: ''
+    location: query
+    name: offset
+    required: false
+    type: integer
+  path: /api/v1/users
+  responses:
+  - description: List of users retrieved successfully
+    example: null
+    schema: null
+    status_code: 200
+  - description: Internal server error
+    example: null
+    schema: null
+    status_code: 500
+  status: active
+  swaggo_description: Retrieve a list of all users in the system with pagination
+  swaggo_metadata:
+    accept:
+    - json
+    deprecated: false
+    produce:
+    - json
+    security: {}
+  swaggo_summary: Get all users
+  tags:
+  - Users
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Create a new user
+  file_path: example_api.go
+  handler_name: CreateUser
+  has_swaggo_annotations: true
+  last_modified: ''
+  line_number: 236
+  method: POST
+  parameters:
+  - default: null
+    description: User object that needs to be added
+    enum: []
+    example: null
+    format: ''
+    location: body
+    name: user
+    required: true
+    type: createuserrequest
+  path: /api/v1/users
+  responses:
+  - description: User created successfully
+    example: null
+    schema: null
+    status_code: 201
+  - description: Invalid input provided
+    example: null
+    schema: null
+    status_code: 400
+  - description: User already exists
+    example: null
+    schema: null
+    status_code: 409
+  - description: Internal server error
+    example: null
+    schema: null
+    status_code: 500
+  status: active
+  swaggo_description: Add a new user to the system
+  swaggo_metadata:
+    accept:
+    - json
+    deprecated: false
+    produce:
+    - json
+    security: {}
+  swaggo_summary: Create a new user
+  tags:
+  - Users
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Delete user
+  file_path: example_api.go
+  handler_name: DeleteUser
+  has_swaggo_annotations: true
+  last_modified: ''
+  line_number: 239
+  method: DELETE
+  parameters:
+  - default: null
+    description: User ID
+    enum: []
+    example: null
+    format: ''
+    location: path
+    name: id
+    required: true
+    type: integer
+  path: /api/v1/users/{id}
+  responses:
+  - description: User deleted successfully
+    example: null
+    schema: null
+    status_code: 204
+  - description: User not found
+    example: null
+    schema: null
+    status_code: 404
+  - description: Internal server error
+    example: null
+    schema: null
+    status_code: 500
+  status: active
+  swaggo_description: Remove a user from the system
+  swaggo_metadata:
+    accept:
+    - json
+    deprecated: false
+    produce:
+    - json
+    security: {}
+  swaggo_summary: Delete user
+  tags:
+  - Users
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Get user by ID
+  file_path: example_api.go
+  handler_name: GetUserByID
+  has_swaggo_annotations: true
+  last_modified: ''
+  line_number: 237
+  method: GET
+  parameters:
+  - default: null
+    description: User ID
+    enum: []
+    example: null
+    format: ''
+    location: path
+    name: id
+    required: true
+    type: integer
+  path: /api/v1/users/{id}
+  responses:
+  - description: User found successfully
+    example: null
+    schema: null
+    status_code: 200
+  - description: User not found
+    example: null
+    schema: null
+    status_code: 404
+  - description: Invalid user ID
+    example: null
+    schema: null
+    status_code: 400
+  status: active
+  swaggo_description: Retrieve a specific user by their unique ID
+  swaggo_metadata:
+    accept:
+    - json
+    deprecated: false
+    produce:
+    - json
+    security: {}
+  swaggo_summary: Get user by ID
+  tags:
+  - Users
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Update user
+  file_path: example_api.go
+  handler_name: UpdateUser
+  has_swaggo_annotations: true
+  last_modified: ''
+  line_number: 238
+  method: PUT
+  parameters:
+  - default: null
+    description: User ID
+    enum: []
+    example: null
+    format: ''
+    location: path
+    name: id
+    required: true
+    type: integer
+  path: /api/v1/users/{id}
+  responses:
+  - description: User updated successfully
+    example: null
+    schema: null
+    status_code: 200
+  - description: User not found
+    example: null
+    schema: null
+    status_code: 404
+  - description: Invalid input provided
+    example: null
+    schema: null
+    status_code: 400
+  - description: Internal server error
+    example: null
+    schema: null
+    status_code: 500
+  status: active
+  swaggo_description: Update information for an existing user
+  swaggo_metadata:
+    accept:
+    - json
+    deprecated: false
+    produce:
+    - json
+    security: {}
+  swaggo_summary: Update user
+  tags:
+  - Users
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Get API version
+  file_path: example_api.go
+  handler_name: GetVersion
+  has_swaggo_annotations: true
+  last_modified: ''
+  line_number: 230
+  method: GET
+  parameters: []
+  path: /api/version
+  responses:
+  - description: Version information
+    example: null
+    schema: null
+    status_code: 200
+  status: active
+  swaggo_description: Get the current version of the API
+  swaggo_metadata:
+    accept:
+    - json
+    deprecated: false
+    produce:
+    - json
+    security: {}
+  swaggo_summary: Get API version
+  tags:
+  - Info
+- added_version: ''
+  deleted_version: null
+  deprecated: false
+  description: Health check
+  file_path: example_api.go
+  handler_name: HealthCheck
+  has_swaggo_annotations: true
+  last_modified: ''
+  line_number: 229
+  method: GET
+  parameters: []
+  path: /health
+  responses:
+  - description: API is healthy
+    example: null
+    schema: null
+    status_code: 200
+  status: active
+  swaggo_description: Check if the API is running
+  swaggo_metadata:
+    accept:
+    - json
+    deprecated: false
+    produce:
+    - json
+    security: {}
+  swaggo_summary: Health check
+  tags:
+  - Health
+endpoints_count: 9
+message: API analysis
+metadata:
+  code_checksum: 3b972dcda9f04adaa2f41a6eb7491d131cdde497cad31d2cc2f04c41ad0f06fc
+  source: privetetoya/test-api
+  swagger_spec:
+    components:
+      schemas:
+        Error:
+          properties:
+            code:
+              type: integer
+            message:
+              type: string
+          required:
+          - code
+          - message
+          type: object
+        Success:
+          properties:
+            data:
+              type: object
+          type: object
+    info:
+      description: Auto-generated API documentation
+      title: REST API
+      version: 1.0.0
+      x-generated-at: '2026-01-09T11:10:46.706806'
+    openapi: 3.0.0
+    paths:
+      /api/v1/posts:
+        get:
+          description: Retrieve all blog posts with optional filtering
+          operationId: get_api_v1_posts
+          parameters:
+          - description: Filter posts by author ID
+            in: query
+            name: author_id
+            required: false
+            schema:
+              default: 10
+              type: integer
+          responses:
+            '200':
+              description: List of posts retrieved successfully
+            '500':
+              description: Internal server error
+          summary: Get all posts
+          tags:
+          - Posts
+          x-accept:
+          - json
+          x-has-documentation: true
+          x-produce:
+          - json
+      /api/v1/posts/{id}:
+        get:
+          description: Retrieve a specific blog post by its ID
+          operationId: get_api_v1_posts_{id}
+          parameters:
+          - description: Post ID
+            in: path
+            name: id
+            required: true
+            schema:
+              type: integer
+          responses:
+            '200':
+              description: Post found successfully
+            '404':
+              description: Post not found
+          summary: Get post by ID
+          tags:
+          - Posts
+          x-accept:
+          - json
+          x-has-documentation: true
+          x-produce:
+          - json
+      /api/v1/users:
+        get:
+          description: Retrieve a list of all users in the system with pagination
+          operationId: get_api_v1_users
+          parameters:
+          - description: Limit number of results
+            in: query
+            name: limit
+            required: false
+            schema:
+              default: 10
+              type: integer
+          - description: Offset for pagination
+            in: query
+            name: offset
+            required: false
+            schema:
+              type: integer
+          responses:
+            '200':
+              description: List of users retrieved successfully
+            '500':
+              description: Internal server error
+          summary: Get all users
+          tags:
+          - Users
+          x-accept:
+          - json
+          x-has-documentation: true
+          x-produce:
+          - json
+        post:
+          description: Add a new user to the system
+          operationId: post_api_v1_users
+          parameters:
+          - description: User object that needs to be added
+            in: body
+            name: user
+            required: true
+            schema:
+              type: createuserrequest
+          responses:
+            '201':
+              description: User created successfully
+            '400':
+              description: Invalid input provided
+            '409':
+              description: User already exists
+            '500':
+              description: Internal server error
+          summary: Create a new user
+          tags:
+          - Users
+          x-accept:
+          - json
+          x-has-documentation: true
+          x-produce:
+          - json
+      /api/v1/users/{id}:
+        delete:
+          description: Remove a user from the system
+          operationId: delete_api_v1_users_{id}
+          parameters:
+          - description: User ID
+            in: path
+            name: id
+            required: true
+            schema:
+              type: integer
+          responses:
+            '204':
+              description: User deleted successfully
+            '404':
+              description: User not found
+            '500':
+              description: Internal server error
+          summary: Delete user
+          tags:
+          - Users
+          x-accept:
+          - json
+          x-has-documentation: true
+          x-produce:
+          - json
+        get:
+          description: Retrieve a specific user by their unique ID
+          operationId: get_api_v1_users_{id}
+          parameters:
+          - description: User ID
+            in: path
+            name: id
+            required: true
+            schema:
+              type: integer
+          responses:
+            '200':
+              description: User found successfully
+            '400':
+              description: Invalid user ID
+            '404':
+              description: User not found
+          summary: Get user by ID
+          tags:
+          - Users
+          x-accept:
+          - json
+          x-has-documentation: true
+          x-produce:
+          - json
+        put:
+          description: Update information for an existing user
+          operationId: put_api_v1_users_{id}
+          parameters:
+          - description: User ID
+            in: path
+            name: id
+            required: true
+            schema:
+              type: integer
+          responses:
+            '200':
+              description: User updated successfully
+            '400':
+              description: Invalid input provided
+            '404':
+              description: User not found
+            '500':
+              description: Internal server error
+          summary: Update user
+          tags:
+          - Users
+          x-accept:
+          - json
+          x-has-documentation: true
+          x-produce:
+          - json
+      /api/version:
+        get:
+          description: Get the current version of the API
+          operationId: get_api_version
+          parameters: []
+          responses:
+            '200':
+              description: Version information
+          summary: Get API version
+          tags:
+          - Info
+          x-accept:
+          - json
+          x-has-documentation: true
+          x-produce:
+          - json
+      /health:
+        get:
+          description: Check if the API is running
+          operationId: get_health
+          parameters: []
+          responses:
+            '200':
+              description: API is healthy
+          summary: Health check
+          tags:
+          - Health
+          x-accept:
+          - json
+          x-has-documentation: true
+          x-produce:
+          - json
+    servers:
+    - description: API Server
+      url: /api
+    tags:
+    - description: Health operations
+      name: Health
+    - description: Info operations
+      name: Info
+    - description: Posts operations
+      name: Posts
+    - description: Users operations
+      name: Users
+  total_files: 1
+  total_lines: 249
+timestamp: '2026-01-09T11:10:46.707173'
+version: v20260109_111046

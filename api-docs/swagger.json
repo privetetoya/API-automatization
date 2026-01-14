@@ -1,0 +1,411 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "REST API",
+    "description": "Auto-generated API documentation",
+    "version": "1.0.0",
+    "x-generated-at": "2026-01-09T14:57:35.985479"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "API Server"
+    }
+  ],
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Endpoint (inline handler)",
+        "description": "Endpoint (inline handler)",
+        "operationId": "get_api_v1_health",
+        "tags": [
+          "default"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Example response",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "ok",
+                  "uptime": 123
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health2": {
+      "get": {
+        "summary": "Endpoint (inline handler)",
+        "description": "Endpoint (inline handler)",
+        "operationId": "get_api_v1_health2",
+        "tags": [
+          "default"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Example response",
+            "content": {
+              "application/json": {
+                "example": {
+                  "status": "string",
+                  "uptime": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users": {
+      "post": {
+        "summary": "Create user",
+        "description": "Creates user and returns created entity",
+        "operationId": "post_api_v1_users",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                },
+                "example": {
+                  "id": 0,
+                  "name": "string",
+                  "email": "user@example.com",
+                  "age": 0,
+                  "created_at": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-has-documentation": true,
+        "x-accept": [
+          "json"
+        ],
+        "x-produce": [
+          "json"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserRequest"
+              }
+            }
+          },
+          "description": "Create user payload"
+        }
+      }
+    },
+    "/api/v1/users/{id}": {
+      "get": {
+        "summary": "Get user by ID",
+        "description": "Returns user profile by provided ID",
+        "operationId": "get_api_v1_users_{id}",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "default": "false"
+            },
+            "description": "User ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                },
+                "example": {
+                  "id": 0,
+                  "name": "string",
+                  "email": "string",
+                  "age": 0,
+                  "created_at": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-has-documentation": true,
+        "x-accept": [
+          "json"
+        ],
+        "x-produce": [
+          "json"
+        ]
+      }
+    },
+    "/echo/users": {
+      "get": {
+        "summary": "Echo list users",
+        "description": "Returns list of users",
+        "operationId": "get_echo_users",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Users list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                },
+                "example": [
+                  {
+                    "id": 0,
+                    "name": "string",
+                    "email": "string",
+                    "age": 0,
+                    "created_at": "string"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-has-documentation": true,
+        "x-accept": [
+          "json"
+        ],
+        "x-produce": [
+          "json"
+        ]
+      }
+    },
+    "/fiber/items": {
+      "get": {
+        "summary": "Endpoint (inline handler)",
+        "description": "Endpoint (inline handler)",
+        "operationId": "get_fiber_items",
+        "tags": [
+          "default"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Example response",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "id": 1,
+                    "name": "Item1"
+                  },
+                  {
+                    "id": 2,
+                    "name": "Item2"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fiber/me": {
+      "get": {
+        "summary": "Endpoint (inline handler)",
+        "description": "Endpoint (inline handler)",
+        "operationId": "get_fiber_me",
+        "tags": [
+          "default"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Example response",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 0,
+                  "name": "string",
+                  "email": "string",
+                  "age": 0,
+                  "created_at": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fiber/ping": {
+      "get": {
+        "summary": "Endpoint (inline handler)",
+        "description": "Endpoint (inline handler)",
+        "operationId": "get_fiber_ping",
+        "tags": [
+          "default"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Example response",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ping": "pong",
+                  "ts": "2026-01-01T00:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      },
+      "Success": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "title": "ErrorResponse",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "User": {
+        "type": "object",
+        "title": "User",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "User ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Full name"
+          },
+          "email": {
+            "type": "string"
+          },
+          "age": {
+            "type": "integer"
+          },
+          "created_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "email"
+        ]
+      },
+      "CreateUserRequest": {
+        "type": "object",
+        "title": "CreateUserRequest",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "age": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "email"
+        ]
+      },
+      "HealthResponse": {
+        "type": "object",
+        "title": "HealthResponse",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "uptime": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Users",
+      "description": "Users operations"
+    },
+    {
+      "name": "default",
+      "description": "default operations"
+    }
+  ]
+}

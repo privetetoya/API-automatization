@@ -1,0 +1,326 @@
+#!/usr/bin/env python
+"""
+CLI Commands - Командная строка для Go API Documentation Generator
+
+Команды:
+  analyze <path>         - Анализировать Go проект
+  generate <path>        - Генерировать документацию
+  versions               - Список всех версий
+  compare <v1> <v2>      - Сравнить две версии
+  rollback <version>     - Откатить к версии
+  html <input> <output>  - Генерировать HTML
+  server [port]          - Запустить REST API сервер
+"""
+
+import sys
+import os
+import json
+import argparse
+from pathlib import Path
+
+# Добавить src в path
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+
+from core.analyzer import GoAnalyzer
+from core.storage import VersionStorage
+from core.change_detector import ChangeDetector, ChangeFormatter
+from generators.swagger_generator import SwaggerGenerator
+from generators.html_generator import HTMLGenerator
+
+
+class CLICommands:
+    """Команды CLI"""
+    
+    def __init__(self):
+        self.storage = VersionStorage("./data")
+        self.analyzer = GoAnalyzer()
+    
+    def analyze(self, args):
+        """Анализировать Go проект"""
+        path = args.path
+        
+        if not os.path.isdir(path):
+            print(f"❌ Папка не найдена: {path}")
+            return False
+        
+        print(f"\n📁 Анализируем: {path}")
+        
+        try:
+            endpoints, files, lines, checksum = self.analyzer.analyze_directory(path)
+            
+            print(f"✅ Анализ завершен!")
+            print(f"   📄 Файлов: {files}")
+            print(f"   📝 Строк кода: {lines}")
+            print(f"   🔗 Endpoints найдено: {len(endpoints)}\n")
+            
+            print("📋 Endpoints:")
+            for ep in endpoints:
+                print(f"   {ep.method:6} {ep.path:40} → {ep.handler_name}")
+            
+            # Сохранить как версию?
+            save = input("\n💾 Сохранить как версию? (y/n): ").lower()
+            if save == 'y':
+                version = input("📌 Введи версию (v1.0.0): ").strip() or "v1.0.0"
+                message = input("📝 Сообщение: ").strip() or "Auto-generated version"
+                
+                self.storage.save_version(
+                    version=version,
+                    endpoints=endpoints,
+                    message=message,
+                    author="cli"
+                )
+                print(f"✅ Версия {version} сохранена")
+            
+            return True
+        
+        except Exception as e:
+            print(f"❌ Ошибка: {e}")
+            return False
+    
+    def generate(self, args):
+        """Генерировать документацию"""
+        path = args.path
+        output = args.output or "swagger.json"
+        
+        print(f"\n📝 Генерируем документацию...")
+        
+        try:
+            endpoints, _, _, _ = self.analyzer.analyze_directory(path)
+            
+            # Получить текущие изменения
+            current_version = self.storage.get_current()
+            changes = []
+            if current_version:
+                changes = ChangeDetector.detect_changes(
+                    current_version,
+                    endpoints,
+                    version=self.storage.get_last_version() or "v1.0.0"
+                )
+            
+            # Генерировать Swagger
+            generator = SwaggerGenerator(endpoints, changes)
+            generator.save_to_file(output)
+            
+            print(f"✅ Документация сохранена в: {output}")
+            
+            # Генерировать HTML?
+            generate_html = input("🌐 Генерировать HTML? (y/n): ").lower()
+            if generate_html == 'y':
+                html_output = output.replace('.json', '.html')
+                with open(output, 'r') as f:
+                    spec = json.load(f)
+                html_gen = HTMLGenerator(spec)
+                html_gen.save_to_file(html_output)
+                print(f"✅ HTML сохранен в: {html_output}")
+            
+            return True
+        
+        except Exception as e:
+            print(f"❌ Ошибка: {e}")
+            return False
+    
+    def versions(self, args):
+        """Список всех версий"""
+        print("\n📚 Версии:")
+        
+        versions = self.storage.get_all_versions()
+        
+        if not versions:
+            print("   (нет версий)")
+            return True
+        
+        for version in versions:
+            v_data = self.storage.get_version(version)
+            status = "✅ active" if version == self.storage.get_current_version() else "📦"
+            print(f"   {status} {version}: {v_data.endpoints_count} endpoints, {v_data.created_at}")
+        
+        return True
+    
+    def compare(self, args):
+        """Сравнить две версии"""
+        v1 = args.version1
+        v2 = args.version2
+        
+        print(f"\n🔍 Сравниваем {v1} и {v2}...")
+        
+        try:
+            v1_data = self.storage.get_version(v1)
+            v2_data = self.storage.get_version(v2)
+            
+            if not v1_data or not v2_data:
+                print("❌ Версия не найдена")
+                return False
+            
+            changes = ChangeDetector.detect_changes(
+                v1_data.endpoints,
+                v2_data.endpoints,
+                version=v2
+            )
+            
+            print(f"\n📊 Результаты:")
+            print(ChangeFormatter.format_changes_list(changes))
+            
+            summary = ChangeDetector.generate_summary(changes)
+            print(f"\n📈 Summary:")
+            print(f"   ➕ Добавлено: {summary['added_count']}")
+            print(f"   ➖ Удалено: {summary['deleted_count']}")
+            print(f"   ✏️  Изменено: {summary['modified_count']}")
+            
+            return True
+        
+        except Exception as e:
+            print(f"❌ Ошибка: {e}")
+            return False
+    
+    def rollback(self, args):
+        """Откатить к версии"""
+        version = args.version
+        
+        print(f"\n↩️  Откатываемся к {version}...")
+        
+        try:
+            success = self.storage.rollback(version)
+            
+            if success:
+                print(f"✅ Откат успешен")
+            else:
+                print(f"❌ Ошибка отката")
+            
+            return success
+        
+        except Exception as e:
+            print(f"❌ Ошибка: {e}")
+            return False
+    
+    def html(self, args):
+        """Генерировать HTML"""
+        input_file = args.input
+        output_file = args.output or "api-docs.html"
+        
+        print(f"\n🌐 Генерируем HTML из {input_file}...")
+        
+        try:
+            with open(input_file, 'r', encoding='utf-8') as f:
+                spec = json.load(f)
+            
+            html_gen = HTMLGenerator(spec)
+            html_gen.save_to_file(output_file)
+            
+            print(f"✅ HTML сохранен в: {output_file}")
+            print(f"   Открой в браузере: file://{os.path.abspath(output_file)}")
+            
+            return True
+        
+        except Exception as e:
+            print(f"❌ Ошибка: {e}")
+            return False
+    
+    def server(self, args):
+        """Запустить REST API сервер"""
+        port = args.port or 5000
+        
+        print(f"\n🚀 Запускаем сервер на порту {port}...")
+        print(f"   URL: http://localhost:{port}/api/docs")
+        
+        try:
+            from api_server import create_app
+            app = create_app()
+            app.run(debug=True, port=port)
+        
+        except ImportError:
+            print("❌ Flask не установлен. Установи: pip install flask")
+            return False
+
+
+def main():
+    """Главная функция"""
+    parser = argparse.ArgumentParser(
+        description="Go API Documentation Generator - CLI",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  python cli.py analyze ./my-go-project
+  python cli.py generate ./my-go-project
+  python cli.py versions
+  python cli.py compare v1.0.0 v1.0.1
+  python cli.py rollback v1.0.0
+  python cli.py html swagger.json api-docs.html
+  python cli.py server 5000
+        """
+    )
+    
+    subparsers = parser.add_subparsers(dest='command', help='Команда')
+    
+    # analyze
+    analyze_parser = subparsers.add_parser('analyze', help='Анализировать Go проект')
+    analyze_parser.add_argument('path', help='Путь к Go проекту')
+    
+    # generate
+    generate_parser = subparsers.add_parser('generate', help='Генерировать документацию')
+    generate_parser.add_argument('path', help='Путь к Go проекту')
+    generate_parser.add_argument('-o', '--output', help='Выходной файл (default: swagger.json)')
+    
+    # versions
+    subparsers.add_parser('versions', help='Список всех версий')
+    
+    # compare
+    compare_parser = subparsers.add_parser('compare', help='Сравнить две версии')
+    compare_parser.add_argument('version1', help='Первая версия')
+    compare_parser.add_argument('version2', help='Вторая версия')
+    
+    # rollback
+    rollback_parser = subparsers.add_parser('rollback', help='Откатить к версии')
+    rollback_parser.add_argument('version', help='Версия для отката')
+    
+    # html
+    html_parser = subparsers.add_parser('html', help='Генерировать HTML')
+    html_parser.add_argument('input', help='swagger.json файл')
+    html_parser.add_argument('-o', '--output', help='Выходной файл (default: api-docs.html)')
+    
+    # server
+    server_parser = subparsers.add_parser('server', help='Запустить REST API сервер')
+    server_parser.add_argument('-p', '--port', type=int, help='Порт (default: 5000)')
+    
+    args = parser.parse_args()
+    
+    if not args.command:
+        parser.print_help()
+        return 1
+    
+    # Запустить команду
+    cli = CLICommands()
+    
+    try:
+        if args.command == 'analyze':
+            cli.analyze(args)
+        elif args.command == 'generate':
+            cli.generate(args)
+        elif args.command == 'versions':
+            cli.versions(args)
+        elif args.command == 'compare':
+            cli.compare(args)
+        elif args.command == 'rollback':
+            cli.rollback(args)
+        elif args.command == 'html':
+            cli.html(args)
+        elif args.command == 'server':
+            cli.server(args)
+        else:
+            parser.print_help()
+            return 1
+    
+    except KeyboardInterrupt:
+        print("\n\n⏹️  Отменено пользователем")
+        return 0
+    
+    except Exception as e:
+        print(f"\n❌ Ошибка: {e}")
+        import traceback
+        traceback.print_exc()
+        return 1
+    
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
